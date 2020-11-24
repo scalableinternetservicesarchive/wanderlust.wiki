@@ -51,10 +51,28 @@ INSERT INTO `art`(`id`, `name`, `createdAt`, `uri`, `type`, `numReports`, `creat
 SELECT `Art`.`id` AS `Art_id`, `Art`.`createdAt` AS `Art_createdAt`, `Art`.`numReports` AS `Art_numReports` FROM `art` `Art` WHERE `Art`.`id` = ?;
 COMMIT;
 ```
-These queries create the new artwork, then get the same artwork out to return to the server, all wrapped in a transaction. However, by the design of our GraphQL schema, the `addArt` mutation only returns success or failure, so getting the result back from the database is superfluous. We can attempt to remove this returning, and hopefully eliminate the transaction by changing the line committing the changes
+These queries create the new artwork, then get the same artwork out to return to the server, all wrapped in a transaction. However, by the design of our GraphQL schema, the `addArt` mutation only returns success or failure, so getting the result back from the database is superfluous. We can attempt to remove this returning by using a `reload: false` flag. With that removed, since MySQL automatically does isolation for single statements, we can also remove transactions. This changes
 ```typescript
 // from
 await newArt.save()
 // to
-await newArt.save({ reload: false })
+await newArt.save({ reload: false, transaction: false })
 ```
+With this change, our heatmap appears a bit more flat at the start, as the number of clients ramp up, but again goes up to a high 12 second value. 
+
+*insert image here*
+
+However, looking at a single trace, we see that now there is a large gap between our first query and the second query. This is likely where the upload to the S3 bucket is occurring. In order to check this, we will create a custom beeline span
+```typescript
+const span = beeline.startSpan({
+  name: 's3',
+})
+// Upload...
+beeline.finishSpan(span)
+```
+*insert image here*
+As we can see, now a large amount of our time is spent uploading to the S3 bucket. Upwards of 3 seconds in some cases! It shouldn't be the case that a small, < 1kb file takes 3 seconds to upload! One of the major slowdowns here is the network bottlenecks. This testing is being done on a laptop, using a wireless connection. Packet loss and the number of hops from this location (Los Angeles) to Amazon's S3 servers in Oregon are likely causing delays here. This is a scaling issue which may go away once the server is colocated in an AWS datacenter, and as such will be deferred until such time.
+
+Still to do (but probably in another load test):
+- Reduce the joins that must occur to load a user
+- Use some non-database tokens, such as signed JWTs to get the context faster for a user
