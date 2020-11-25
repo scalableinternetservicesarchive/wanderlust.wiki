@@ -49,6 +49,7 @@ Additionally, every request is now returning a success. It would appear the fail
 <img src="https://storage.googleapis.com/wanderlust-image-bucket/Screen%20Shot%202020-11-23%20at%2010.19.28%20PM.png" width="50%"/>
 </p>
 Looking at the code and the contents of these queries, we can piece together what is happening. At the beginning, the two requests are fetching the user context. The 4 queries at the end are a transaction, and pieced together are
+
 ```sql
 START TRANSACTION;
 INSERT INTO `art`(`id`, `name`, `createdAt`, `uri`, `type`, `numReports`, `creatorId`, `locationLat`, `locationLng`) VALUES (DEFAULT, ?, DEFAULT, ?, ?, ?, ?, ?, ?);
