@@ -4,7 +4,7 @@ Initially, the results were not good at all. In addition to huge amounts of late
 *insert image here*
 many of the requests were giving errors, stating that "Column 'creatorId' cannot be null", which was not captured on honeycomb.io, due to GraphQL returning a 200 status code and encoding the error in the body, which was not tracked. Upon investigation, much of this latency appears due to the database queries which were executed for each request. Looking at a trace of one of the inputs, we see no less than 38 database queries being made (!!!)
 
-*insert image here*
+![](https://pasteboard.co/JC3fe3q.png)
 
 One of the first issues is one of both performance and correctness. Initially, the server queried the database to find a user matching the token passed in, and add that to the context. However, the graphql endpoint also made a lookup into the database for a user with the given ID, which meant that not only was the graphql endpoint querying the same data twice from the database, it was also permitting users to impersonate others! Not good!. In order to fix that, we applied the relatively small change replacing
 ```typescript
