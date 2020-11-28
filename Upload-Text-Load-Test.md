@@ -1,4 +1,4 @@
-One of the most important parts of our application is allowing users to upload artwork they create. In order to test this functionality, we built a loadtest to simulate a user getting a page, waiting a few seconds, then perform a GraphQL mutation to upload a short string of text. The loadtest is found in [textUpload.js](https://github.com/scalableinternetservices/wanderlust/tree/up-load-test/server/src/loadtest/textUpload.js)
+One of the most important parts of our application is allowing users to upload artwork they create. In order to test this functionality, we built a loadtest to simulate a user getting a page, waiting a few seconds, then perform a GraphQL mutation to upload a short string of text. The loadtest is found in [textUpload.js](https://github.com/scalableinternetservices/wanderlust/blob/19bb4d2b4cebfcf4e8240d15192a99cbd519872e/server/src/loadtest/textUpload.js)
 
 Initially, the results were not good at all. In addition to huge amounts of latency, as seen in honeycomb.io
 <p align="center">
