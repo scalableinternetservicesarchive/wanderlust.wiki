@@ -60,11 +60,11 @@ Once the background process is added and runs the cryptographic hashing algorith
 
 ### Background Process - 10 Computations
 
-![10 Background Processes performance](/Users/owner/Documents/School/CS188/wanderlust.wiki/assets/BackgroundProcess/10BGProcess.png)*Above: a zoomed in view of the load test run with a background process running 10 repeated hashing computations*
+![10 Background Processes performance](./assets/BackgroundProcess/10BGProcess.png)*Above: a zoomed in view of the load test run with a background process running 10 repeated hashing computations*
 
 When the number of repeated hashing computation increases to 10, the duration of each request once again increases, reaching a maximum value of 2,224 ms, the stack trace of which is shown below:
 
-![10 background performances trace](/Users/owner/Documents/School/CS188/wanderlust.wiki/assets/BackgroundProcess/10BGProcessTrace.png)
+![10 background performances trace](./assets/BackgroundProcess/10BGProcessTrace.png)
 
 ### Conclusion
 
