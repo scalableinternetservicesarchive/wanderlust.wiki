@@ -36,35 +36,35 @@ server.express.get('/app/*', (req, res) => {
 
 In order to gauge how running this background process affected the latency of requests, a [fetchMap](fetchmap.js) load test was run both when the background process performed the hashing computation 5 times and 10 times. As a control variable, we also ran the load test when the server did not set up this background process. As seen in Honeycomb.io, the duration of each round-trip request (in ms) progressively increased as the computation requirements of the background process increased:
 
-![Screen Shot 2020-12-06 at 1.25.37 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 1.25.37 PM.png)
+![All background processes heat map](./assets/BackgroundProcess/BGProcessHeatmap.png)
 
-![Screen Shot 2020-12-06 at 1.25.42 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 1.25.42 PM.png)
+![All background processes P95](./assets/BackgroundProcess/BGProcessP95.png)
 
 *Left to right: load tests with no background process, background process w/ 5 repeated computations, background process w/ 10 repeated computations*
 
 ### No Background Process
 
-![Screen Shot 2020-12-06 at 1.26.03 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 1.26.03 PM.png)Above: a zoomed in view of the load test run w/ no background process*
+![No background process performance](./assets/BackgroundProcess/NoBGProcess.png)png)Above: a zoomed in view of the load test run w/ no background process*
 
 As the graphs for no background process demonstrate, the majority of requests are fulfilled in near-zero time. A trace of the longest request among the requests in the 95th percentile (shown below) demonstrates that 634.0 ms is needed for a request in the worst case when a background process is not present.
 
-![Screen Shot 2020-12-06 at 2.19.55 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 2.19.55 PM.png)
+![No background process performance](./assets/BackgroundProcess/NoBGProcessTrace.png)
 
 ### Background Process - 5 Computations
 
-![Screen Shot 2020-12-06 at 1.26.16 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 1.26.16 PM.png)*Above: a zoomed in view of the load test run with a background process running 5 repeated hashing computations*
+![5 background processes performance](./assets/BackgroundProcess/5BGProcess.png)png)*Above: a zoomed in view of the load test run with a background process running 5 repeated hashing computations*
 
 Once the background process is added and runs the cryptographic hashing algorithm 5 times, the performance begins to worsen. At each instance of time, the duration of each request is approximately double its old value. The following is a trace of the longest request taken:
 
-![Screen Shot 2020-12-06 at 2.20.14 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 2.20.14 PM.png)
+![5 background processes performance](./assets/BackgroundProcess/5BGProcessTrace.png)
 
 ### Background Process - 10 Computations
 
-![Screen Shot 2020-12-06 at 1.26.48 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 1.26.48 PM.png)*Above: a zoomed in view of the load test run with a background process running 10 repeated hashing computations*
+![10 Background Processes performance](/Users/owner/Documents/School/CS188/wanderlust.wiki/assets/BackgroundProcess/10BGProcess.png)*Above: a zoomed in view of the load test run with a background process running 10 repeated hashing computations*
 
 When the number of repeated hashing computation increases to 10, the duration of each request once again increases, reaching a maximum value of 2,224 ms, the stack trace of which is shown below:
 
-![Screen Shot 2020-12-06 at 2.20.26 PM](/Users/owner/Desktop/Screen Shot 2020-12-06 at 2.20.26 PM.png)
+![10 background performances trace](/Users/owner/Documents/School/CS188/wanderlust.wiki/assets/BackgroundProcess/10BGProcessTrace.png)
 
 ### Conclusion
 
