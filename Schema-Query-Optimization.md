@@ -1,7 +1,8 @@
-## Introduction
 One of the most basic features of Wanderlust is simply accessing the map. We test this functionality using [mapScript.js](https://github.com/scalableinternetservices/wanderlust/blob/dd7e7584d4ee7e1912925368f6bd9acc0ad47c5d/server/src/loadtest/mapScript.js).
 
-## The Problem
+In class, the professor pointed out that the server made API calls to itself when rendering the page on the server. Because of this, we were suggested to change HttpLink to SchemaLink on the server so the server knows that it can make it's graphql queries directly instead of making an API call.
+
+## Baseline
 If we put some load on our application, we can see some clear performance degradation:
 
 <img width=500 src='./assets/SchemaQuery/BeforeGraph.png'>
@@ -10,7 +11,12 @@ Upon inspection of one of the longer lasting requests, we find this:
 
 <img width=500 src='./assets/SchemaQuery/IckySpan.png'>
 
-This is not the most useful data. However, we do find the problem near `renderToString` which we find happens after the long gap.
+## Hypothesis
+We predict that switching the link in the Apollo Client from HttpLink to SchemaLink will significantly reduce the duration of the requests to the map page. This is because we will no longer be waiting on web requests.
+
+## Experimentation and Improvement
+
+The initial data in our baseline is not the most useful data, because it doesn't show what is taking so much time specifically. However, we do find the problem near `renderToString` which we find happens after the long gap.
 
 ```ts
 getDataFromTree(app)
@@ -42,7 +48,6 @@ Clearly, it is this promise that is taking a long time. So, we need to either re
 
 > "assists with mocking and server-side rendering" – [Apollo Docs](https://www.apollographql.com/docs/link/#available-links)
 
-## The Solution
 [SchemaLink](https://github.com/apollographql/apollo-link/tree/master/packages/apollo-link-schema), indeed provides a better alternative. If we use `SchemaLink` instead, we not only end up with [shorter code](https://github.com/scalableinternetservices/wanderlust/blob/beea3d74a33ca7092afdc57fd9bca224e1e1cb22/server/src/render.tsx#L15-L20), but we also get better performance:
 
 <img width=500 src='./assets/SchemaQuery/AfterGraph.png'>
