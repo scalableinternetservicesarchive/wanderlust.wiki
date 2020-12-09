@@ -1,4 +1,4 @@
-# Welcome to the wanderlust loadtest and results wiki!
+# Welcome to the Wanderlust Load Test and Results Wiki!
 ## Optimization Write Ups
 - [Text Upload Load Test](https://github.com/scalableinternetservices/wanderlust/wiki/Upload-Text-Load-Test)
 - [Schema Query Optimization](https://github.com/scalableinternetservices/wanderlust/wiki/Schema-Query-Optimization)
