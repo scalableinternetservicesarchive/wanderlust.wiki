@@ -1,4 +1,4 @@
-Honeycomb Dataset: https://ui.honeycomb.io/wanderlust/datasets/wanderlust/result/qr4kPGdBg1g
+Honeycomb Dataset: https://ui.honeycomb.io/wanderlust/datasets/wanderlust/result/eGzNvFq52dF
 Test: [fetchMap.js]
 
 ## Overview
